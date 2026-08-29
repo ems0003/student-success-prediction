@@ -1,0 +1,584 @@
+TRAVAIL PRATIQUE — DATA & INTELLIGENCE ARTIFICIELLE
+Prédiction de la réussite d’un étudiant avec le Machine Learning
+
+Niveau : Débutant / Intermédiaire
+Durée indicative : 2 à 3 heures
+
+
+============================================================
+1. CONTEXTE
+============================================================
+
+Une école souhaite utiliser l’Intelligence Artificielle afin
+d’identifier les étudiants qui ont de fortes chances de réussir
+ou d’échouer à leur examen final.
+
+Nous disposons d’un historique de 300 étudiants contenant
+différentes informations sur leur comportement, leur assiduité
+et leurs résultats.
+
+L’objectif de ce projet est de construire un modèle de Machine
+Learning capable de prédire la réussite d’un nouvel étudiant.
+
+
+============================================================
+2. OBJECTIF
+============================================================
+
+L’objectif est de développer en Python un modèle capable de
+répondre à la question :
+
+« Cet étudiant a-t-il de fortes chances de réussir son examen
+final ? »
+
+Variable cible :
+
+reussite
+    0 = Échec
+    1 = Réussite
+
+
+============================================================
+3. JEU DE DONNÉES
+============================================================
+
+Les variables utilisées dans le jeu de données sont :
+
+- heures_etude_semaine
+  Nombre d’heures d’étude par semaine.
+
+- taux_presence_pct
+  Taux de présence aux cours en pourcentage.
+
+- exercices_realises
+  Nombre d’exercices réalisés.
+
+- note_controle_continu
+  Note obtenue au contrôle continu sur 20.
+
+- temps_plateforme_h_semaine
+  Temps passé sur la plateforme pédagogique par semaine.
+
+- devoirs_rendus
+  Nombre de devoirs rendus.
+
+- participation_classe_10
+  Niveau de participation en classe sur 10.
+
+- reussite
+  Résultat final :
+  0 = échec
+  1 = réussite
+
+
+============================================================
+4. PARTIE 1 — EXPLORATION DES DONNÉES
+============================================================
+
+Le fichier CSV est chargé à l’aide de la bibliothèque Pandas.
+
+Cette première étape permet de comprendre la structure du jeu
+de données avant de commencer l’analyse et la modélisation.
+
+Les opérations réalisées sont :
+
+- affichage des premières lignes du dataset ;
+- affichage du nombre d’étudiants et de variables ;
+- identification des types de variables ;
+- recherche des valeurs manquantes ;
+- affichage des statistiques descriptives ;
+- observation de la répartition entre les étudiants ayant
+  réussi et ceux ayant échoué.
+
+Cette étape est importante car elle permet d’identifier
+d’éventuels problèmes dans les données avant de construire
+le modèle.
+
+
+============================================================
+5. PARTIE 2 — ANALYSE DES DONNÉES
+============================================================
+
+Plusieurs graphiques ont été réalisés avec Seaborn afin
+d’observer les relations possibles entre les variables
+explicatives et la réussite.
+
+Les graphiques réalisés portent notamment sur :
+
+- la répartition des étudiants selon la réussite ;
+- les heures d’étude selon la réussite ;
+- la note moyenne au contrôle continu selon la réussite.
+
+Les visualisations permettent de mieux comprendre les
+caractéristiques des étudiants qui réussissent ou échouent.
+
+
+QUESTION :
+Quelles variables semblent avoir une influence sur la réussite ?
+
+
+RÉPONSE :
+
+D’après les graphiques réalisés, certaines variables semblent
+être associées à la réussite des étudiants.
+
+Les étudiants qui réussissent semblent généralement consacrer
+davantage d’heures à leurs études et obtenir de meilleures notes
+au contrôle continu.
+
+La présence aux cours, le nombre d’exercices réalisés, le temps
+passé sur la plateforme et la participation en classe peuvent
+également avoir un rôle dans la réussite.
+
+Cependant, ces observations ne permettent pas à elles seules
+d’affirmer qu’une variable est directement responsable de la
+réussite.
+
+Les graphiques permettent principalement d’identifier des
+relations ou des tendances dans les données. Le modèle de
+Machine Learning permettra ensuite d’utiliser plusieurs
+variables simultanément afin d’effectuer des prédictions.
+
+
+============================================================
+6. PARTIE 3 — PRÉPARATION DES DONNÉES
+============================================================
+
+Avant d’entraîner le modèle, les données doivent être préparées.
+
+Les valeurs manquantes présentes dans certaines variables
+numériques sont remplacées par la médiane de chaque variable.
+
+Les variables concernées sont :
+
+- taux_presence_pct
+- note_controle_continu
+- temps_plateforme_h_semaine
+
+
+QUESTION :
+Pourquoi utiliser la médiane pour remplacer les valeurs
+manquantes ?
+
+
+RÉPONSE :
+
+La médiane permet de remplacer les valeurs manquantes tout en
+conservant les observations disponibles.
+
+Elle est également moins sensible aux valeurs extrêmes que
+la moyenne. Elle constitue donc une solution simple et adaptée
+dans le cadre de ce projet.
+
+
+SÉPARATION DES VARIABLES :
+
+La variable "reussite" représente la variable cible.
+
+Elle est donc séparée des autres variables :
+
+X = variables explicatives
+y = variable cible
+
+
+DIVISION DES DONNÉES :
+
+Les données sont divisées en deux parties :
+
+- 80 % pour l’entraînement du modèle ;
+- 20 % pour le test du modèle.
+
+
+QUESTION :
+Pourquoi diviser les données en données d’entraînement et
+données de test ?
+
+
+RÉPONSE :
+
+Les données d’entraînement permettent au modèle d’apprendre
+les relations présentes dans les données.
+
+Les données de test permettent ensuite d’évaluer le modèle
+sur des observations qu’il n’a pas utilisées pendant son
+apprentissage.
+
+Cette séparation permet donc d’avoir une meilleure idée de
+la capacité du modèle à généraliser ses prédictions sur de
+nouvelles données.
+
+La stratification avec "stratify=y" permet de conserver une
+répartition similaire des étudiants ayant réussi et échoué
+dans les ensembles d’entraînement et de test.
+
+
+============================================================
+7. PARTIE 4 — CRÉATION DE L’IA
+============================================================
+
+Pour cette première modélisation, une Logistic Regression
+(régression logistique) est utilisée.
+
+La régression logistique est un modèle de Machine Learning
+supervisé adapté aux problèmes de classification.
+
+Dans notre cas, le modèle doit prédire deux classes :
+
+0 = Échec
+1 = Réussite
+
+Le modèle est entraîné à partir des données d’entraînement
+avec la méthode :
+
+model.fit(X_train, y_train)
+
+Une fois entraîné, le modèle est utilisé pour prédire la
+réussite des étudiants présents dans le jeu de test.
+
+
+============================================================
+8. PARTIE 5 — ÉVALUATION DU MODÈLE
+============================================================
+
+Le modèle est évalué à l’aide de quatre métriques principales :
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+
+
+ACCURACY
+
+L’Accuracy mesure la proportion globale de prédictions
+correctes réalisées par le modèle.
+
+Plus l’Accuracy est élevée, plus le modèle réalise
+globalement de prédictions correctes.
+
+Cependant, l’Accuracy seule ne permet pas toujours de juger
+correctement un modèle, notamment lorsque les classes sont
+déséquilibrées.
+
+
+PRECISION
+
+La Precision mesure, parmi les étudiants que le modèle
+a prédits comme ayant réussi, combien ont réellement réussi.
+
+Une Precision élevée signifie que le modèle fait relativement
+peu de fausses prédictions positives.
+
+
+RECALL
+
+Le Recall mesure la capacité du modèle à identifier
+correctement les étudiants appartenant à la classe étudiée.
+
+Dans un contexte où l’on souhaite identifier les étudiants
+à risque, le Recall est particulièrement intéressant car il
+permet d’évaluer la capacité du modèle à détecter correctement
+les étudiants concernés.
+
+
+F1-SCORE
+
+Le F1-score combine la Precision et le Recall.
+
+Il permet donc d’obtenir une mesure équilibrée lorsque l’on
+souhaite prendre en compte à la fois la capacité du modèle
+à effectuer des prédictions positives correctes et sa capacité
+à identifier les observations concernées.
+
+
+MATRICE DE CONFUSION
+
+La matrice de confusion permet de visualiser les prédictions
+correctes et les erreurs du modèle.
+
+Elle permet notamment d’observer :
+
+- les vrais positifs ;
+- les vrais négatifs ;
+- les faux positifs ;
+- les faux négatifs.
+
+Elle permet donc de mieux comprendre les erreurs réalisées
+par le modèle et pas seulement son score global.
+
+
+QUESTION :
+Le modèle est-il suffisamment performant pour identifier les
+étudiants à risque ?
+
+
+RÉPONSE :
+
+La réponse doit être déterminée à partir des résultats obtenus
+pour l’Accuracy, la Precision, le Recall, le F1-score ainsi
+que de la matrice de confusion.
+
+Un modèle présentant une bonne Accuracy n’est pas forcément
+suffisant pour identifier correctement les étudiants à risque.
+
+Dans ce contexte, il est particulièrement important d’observer
+le Recall afin de limiter le risque de ne pas identifier
+certains étudiants qui pourraient réellement avoir besoin
+d’un accompagnement.
+
+Le modèle peut donc être utilisé comme un premier outil
+d’identification des étudiants à risque, mais ses prédictions
+ne doivent pas être considérées comme des décisions définitives.
+
+
+============================================================
+9. PARTIE 6 — RANDOM FOREST
+============================================================
+
+Un deuxième modèle est entraîné à l’aide de Random Forest.
+
+Le Random Forest est également un modèle de Machine Learning
+supervisé utilisé pour effectuer des tâches de classification.
+
+L’objectif est de comparer ses performances avec celles de
+la régression logistique.
+
+
+TABLEAU DE COMPARAISON
+
+Modèle                  Accuracy    Precision    Recall    F1-score
+--------------------------------------------------------------------
+Logistic Regression     [résultat]  [résultat]   [résultat] [résultat]
+Random Forest            [résultat]  [résultat]   [résultat] [résultat]
+
+
+QUESTION :
+Quel modèle choisiriez-vous et pourquoi ?
+
+
+RÉPONSE :
+
+Le choix du modèle doit être effectué en fonction des
+performances obtenues pour les différentes métriques.
+
+Le modèle présentant le meilleur compromis entre Accuracy,
+Precision, Recall et F1-score pourra être privilégié.
+
+Dans le contexte de l’identification des étudiants à risque,
+le Recall et le F1-score sont particulièrement importants.
+
+Il ne serait donc pas pertinent de choisir automatiquement
+le modèle ayant uniquement la meilleure Accuracy.
+
+Le choix final doit être justifié à partir des résultats
+réellement obtenus.
+
+
+============================================================
+10. PARTIE 7 — PRÉDICTION D’UN NOUVEL ÉTUDIANT
+============================================================
+
+Une fonction peut être créée afin de fournir les informations
+d’un nouvel étudiant et d’obtenir une prédiction ainsi qu’une
+probabilité de réussite.
+
+Exemple d’étudiant :
+
+heures_etude_semaine = 12
+taux_presence_pct = 91
+exercices_realises = 25
+note_controle_continu = 15
+temps_plateforme_h_semaine = 8
+devoirs_rendus = 9
+participation_classe_10 = 8
+
+
+Le modèle peut ensuite produire une probabilité de réussite
+à l’aide de la méthode "predict_proba()".
+
+Exemple :
+
+Probabilité de réussite : 87,4 %
+Prédiction : RÉUSSITE PROBABLE.
+
+
+INTERPRÉTATION :
+
+La probabilité fournie par le modèle représente une estimation
+basée sur les caractéristiques de l’étudiant et sur les
+relations apprises à partir des données d’entraînement.
+
+Elle ne signifie pas que l’étudiant réussira nécessairement.
+Elle doit être interprétée comme une estimation et non comme
+une certitude.
+
+
+============================================================
+11. PARTIE 8 — LIMITES DE L’IA
+============================================================
+
+QUESTION :
+
+Imaginez que votre modèle indique :
+
+« Cet étudiant possède seulement 35 % de chances de réussir. »
+
+L’école souhaite utiliser cette information pour proposer
+un accompagnement personnalisé.
+
+Quels seraient les risques de prendre une décision uniquement
+à partir de la prédiction de l’IA ?
+
+
+RÉPONSE :
+
+Une probabilité de 35 % ne signifie pas que l’étudiant va
+nécessairement échouer.
+
+La prédiction du modèle est basée sur les données utilisées
+pour son apprentissage et peut donc comporter des erreurs.
+
+
+1. RISQUE D’ERREUR DE PRÉDICTION
+
+Le modèle peut classer incorrectement un étudiant.
+
+Un étudiant considéré comme présentant un risque élevé peut
+finalement réussir son examen.
+
+À l’inverse, un étudiant considéré comme ayant de fortes
+chances de réussir peut finalement échouer.
+
+Il est donc dangereux de considérer la prédiction comme
+une vérité absolue.
+
+
+2. QUALITÉ DES DONNÉES
+
+Les performances du modèle dépendent fortement de la qualité
+des données utilisées pour son entraînement.
+
+Si certaines informations importantes sont absentes ou si
+les données sont incomplètes, biaisées ou peu représentatives,
+les prédictions peuvent être moins fiables.
+
+
+3. RISQUE DE DÉCISION AUTOMATIQUE
+
+Une école ne devrait pas prendre une décision importante
+concernant un étudiant uniquement à partir d’une prédiction.
+
+Une faible probabilité de réussite devrait plutôt être
+considérée comme un signal permettant de proposer un
+accompagnement ou une analyse supplémentaire.
+
+
+4. ÉVOLUTION DU COMPORTEMENT DES ÉTUDIANTS
+
+Les habitudes d’étude, les méthodes d’enseignement et les
+conditions d’apprentissage peuvent évoluer.
+
+Un modèle entraîné sur des données anciennes peut donc devenir
+moins pertinent avec le temps.
+
+
+CONCLUSION SUR LES LIMITES :
+
+Le modèle doit être considéré comme un outil d’aide à la
+décision et non comme un système capable de déterminer avec
+certitude la réussite ou l’échec d’un étudiant.
+
+Une décision finale devrait toujours prendre en compte
+l’analyse humaine et le contexte individuel de l’étudiant.
+
+
+============================================================
+12. CONCLUSION GÉNÉRALE
+============================================================
+
+Ce projet m’a permis de mettre en pratique les principales
+étapes d’un projet de Machine Learning supervisé.
+
+Le travail a commencé par l’exploration et l’analyse du jeu
+de données afin de comprendre les caractéristiques des
+étudiants et d’identifier certaines tendances liées à leur
+réussite.
+
+Les données ont ensuite été préparées grâce au traitement
+des valeurs manquantes et à la séparation entre les variables
+explicatives et la variable cible.
+
+Une régression logistique a été entraînée avec Scikit-learn
+afin de prédire la réussite ou l’échec des étudiants.
+
+Le modèle a ensuite été évalué à l’aide de l’Accuracy,
+de la Precision, du Recall, du F1-score et de la matrice
+de confusion.
+
+Un modèle Random Forest a également été entraîné afin de
+comparer ses performances avec celles de la régression
+logistique.
+
+Ce projet montre comment le Machine Learning peut être utilisé
+pour exploiter des données et produire des prédictions dans
+un contexte éducatif.
+
+Cependant, les prédictions restent dépendantes de la qualité
+des données et peuvent comporter des erreurs.
+
+Dans un contexte réel, un tel modèle devrait donc être utilisé
+comme un outil d’aide à la décision et non comme un remplacement
+de l’évaluation humaine.
+
+
+============================================================
+13. TECHNOLOGIES UTILISÉES
+============================================================
+
+Python
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Scikit-learn
+Jupyter Notebook
+
+
+============================================================
+14. COMPÉTENCES MISES EN PRATIQUE
+============================================================
+
+- Exploration de données
+- Analyse exploratoire
+- Nettoyage et préparation des données
+- Traitement des valeurs manquantes
+- Manipulation de données avec Pandas
+- Visualisation avec Matplotlib et Seaborn
+- Machine Learning supervisé
+- Classification
+- Régression logistique
+- Random Forest
+- Séparation entraînement/test
+- Prédiction
+- Évaluation de modèles
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Matrice de confusion
+- Interprétation des résultats
+- Réflexion sur les limites de l’Intelligence Artificielle
+
+
+============================================================
+AUTEUR
+============================================================
+
+YAO Grace Emmanuella
+
+Étudiante en Master 2 Big Data Intelligence for Human
+Augmented Reality (BIHAR)
+
+Technologies :
+Python • Pandas • Scikit-learn • Machine Learning
+• SQL • Power BI • Excel
